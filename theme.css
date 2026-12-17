@@ -1,0 +1,302 @@
+/* ==========================================================================
+DARK THEME EXTENSION (NON-DESTRUCTIVE)
+Tidak mengubah file style.css asli.
+Bekerja dengan mengaktifkan atribut [data-theme="dark"] pada .
+========================================================================== */
+
+:root[data-theme="dark"] {
+color-scheme: dark;
+--paper: #0f1512;
+--paper-alt: #161f1b;
+--ink: #ecf2ee;
+--muted: #98a69e;
+--line: #28362f;
+--tan-card: #212a25;
+}
+
+/* Transisi halus saat berpindah tema */
+body,
+.site-header,
+.work-section,
+.python-card,
+.member-card,
+.project-visual-card,
+.project-extra,
+.project-details,
+.hero-poster,
+.modal-dialog {
+transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Latar belakang titik halus untuk mode gelap */
+:root[data-theme="dark"] body::before {
+background-image: radial-gradient(#c5ef6914 0.8px, transparent 0.8px);
+}
+
+/* Header & Navigasi */
+:root[data-theme="dark"] .site-header {
+background: rgba(15, 21, 18, 0.86);
+border-bottom-color: var(--line);
+}
+
+:root[data-theme="dark"] .site-header.is-scrolled {
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="dark"] .wordmark-mark {
+color: #17221d;
+border-color: #17221d;
+}
+
+:root[data-theme="dark"] .site-nav a:hover {
+color: var(--lime);
+}
+
+:root[data-theme="dark"] .site-nav .nav-contact {
+border-color: var(--line);
+}
+
+:root[data-theme="dark"] .site-nav .nav-contact:hover {
+background: var(--lime);
+border-color: var(--lime);
+color: #17221d;
+}
+
+:root[data-theme="dark"] .menu-toggle {
+border-color: var(--line);
+}
+
+:root[data-theme="dark"] .menu-icon,
+:root[data-theme="dark"] .menu-icon span {
+background: var(--ink);
+}
+
+/* Tombol Toggle Dark Theme */
+.theme-toggle-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 38px;
+height: 38px;
+padding: 0;
+border: 1px solid var(--ink);
+background: transparent;
+color: var(--ink);
+font-size: 16px;
+line-height: 1;
+cursor: pointer;
+transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+flex-shrink: 0;
+}
+
+.theme-toggle-btn:hover {
+background: var(--ink);
+color: var(--paper);
+}
+
+:root[data-theme="dark"] .theme-toggle-btn {
+border-color: var(--line);
+color: var(--lime);
+}
+
+:root[data-theme="dark"] .theme-toggle-btn:hover {
+background: var(--lime);
+border-color: var(--lime);
+color: #17221d;
+}
+
+/* Hero Section */
+:root[data-theme="dark"] .hero-intro,
+:root[data-theme="dark"] .python-card p,
+:root[data-theme="dark"] .project-description {
+color: #a9b6ae;
+}
+
+:root[data-theme="dark"] .highlight-text {
+color: var(--lime);
+}
+
+:root[data-theme="dark"] .highlight-text:after {
+background: #375df5;
+opacity: 0.7;
+}
+
+:root[data-theme="dark"] .btn-primary {
+background: var(--lime);
+color: #17221d;
+}
+
+:root[data-theme="dark"] .btn-primary span {
+color: #17221d;
+}
+
+:root[data-theme="dark"] .btn-primary:hover {
+background: #d7f88d;
+}
+
+:root[data-theme="dark"] .hero-poster {
+background: #18231d;
+border-color: var(--line);
+box-shadow: 10px 10px 0 #070a08;
+}
+
+:root[data-theme="dark"] .poster-orbit {
+border-color: rgba(197, 239, 105, 0.22);
+}
+
+:root[data-theme="dark"] .poster-center {
+color: #17221d;
+border-color: #17221d;
+box-shadow: 8px 8px 0 #070a08;
+}
+
+:root[data-theme="dark"] .poster-caption {
+color: #98a69e;
+}
+
+:root[data-theme="dark"] .visual-sticker {
+color: #17221d;
+border-color: #17221d;
+box-shadow: 4px 4px 0 #070a08;
+}
+
+/* About Python & Members Cards */
+:root[data-theme="dark"] .python-card,
+:root[data-theme="dark"] .member-card {
+background: #141c18;
+border-color: var(--line);
+}
+
+:root[data-theme="dark"] .python-card:hover,
+:root[data-theme="dark"] .member-card:hover {
+border-color: var(--lime);
+}
+
+:root[data-theme="dark"] .python-card-num,
+:root[data-theme="dark"] .avatar {
+color: #17221d;
+border-color: #17221d;
+}
+
+:root[data-theme="dark"] .avatar-dark {
+background: #0f1512;
+color: var(--lime);
+border-color: var(--lime);
+}
+
+:root[data-theme="dark"] .python-card code {
+background: #1f2b25;
+border-color: var(--line);
+color: var(--lime);
+}
+
+:root[data-theme="dark"] .section-heading h2 span,
+:root[data-theme="dark"] .members-heading h2 span,
+:root[data-theme="dark"] .member-role {
+color: var(--lime);
+}
+
+/* Work / Project Section */
+:root[data-theme="dark"] .project-art {
+background: #1c2621;
+border-color: var(--line);
+}
+
+:root[data-theme="dark"] .project-visual-card {
+background: #101713;
+border-color: #2f3e37;
+box-shadow: 12px 12px 0 #090d0b;
+}
+
+:root[data-theme="dark"] .project:hover .project-visual-card {
+box-shadow: 15px 15px 0 #050806;
+}
+
+:root[data-theme="dark"] .tm-topbar,
+:root[data-theme="dark"] .tm-summary,
+:root[data-theme="dark"] .tm-row {
+border-color: #222e28;
+}
+
+:root[data-theme="dark"] .art-label {
+color: #88968e;
+}
+
+:root[data-theme="dark"] .project-details {
+background: #141c18;
+border-color: var(--line);
+}
+
+:root[data-theme="dark"] .project-footer {
+border-top-color: var(--line);
+}
+
+:root[data-theme="dark"] .tag {
+border-color: #35453d;
+color: #b4c2ba;
+}
+
+:root[data-theme="dark"] .project-extra {
+background: #141c18;
+border-color: var(--line);
+border-left-color: var(--lime);
+}
+
+/* Contact Section */
+:root[data-theme="dark"] .contact-section {
+background: #090d0b;
+border-top: 1px solid var(--line);
+}
+
+/* Modal Multi-File */
+:root[data-theme="dark"] .modal-dialog {
+border-color: var(--line);
+box-shadow: 12px 12px 0 #050806;
+}
+
+:root[data-theme="dark"] .modal-header {
+border-bottom-color: var(--line);
+}
+
+:root[data-theme="dark"] .modal-badge {
+color: #17221d;
+border-color: #17221d;
+}
+
+:root[data-theme="dark"] .modal-tabs {
+border-color: var(--line);
+}
+
+:root[data-theme="dark"] .tab-btn + .tab-btn {
+border-left-color: var(--line);
+}
+
+:root[data-theme="dark"] .tab-btn.is-active {
+background: var(--lime);
+color: #17221d;
+}
+
+/* Kursor Kustom (animations.css) */
+:root[data-theme="dark"] .custom-cursor-ring {
+border-color: var(--lime);
+}
+
+:root[data-theme="dark"] .custom-cursor-dot {
+background: var(--lime);
+}
+
+:root[data-theme="dark"] .custom-cursor-dot.is-hovering {
+background: #17221d;
+}
+
+:root[data-theme="dark"] .custom-cursor-ring.is-hovering {
+background: rgba(197, 239, 105, 0.3);
+border-color: var(--lime);
+}
+
+@media (max-width: 600px) {
+:root[data-theme="dark"] .site-nav {
+background: var(--paper);
+border-bottom-color: var(--line);
+}
+}
