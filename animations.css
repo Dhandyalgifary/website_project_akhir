@@ -1,0 +1,283 @@
+/* ==========================================================================
+ANIMASI TAMBAHAN (FILE TERPISAH)
+Berisi:
+
+Kursor Kustom (Dot + Trailing Ring)
+
+Efek Klik (Ripple + Percikan Partikel)
+
+Animasi Ambient (Status Dot Pulse & Poster Symbol Spin)
+
+Scroll Progress Bar
+
+Scroll Reveal (Muncul Halus saat Digulir)
+
+Animasi Garis Highlight (Stabilo Lime)
+
+Efek Magnetic & Tilt 3D
+========================================================================== */
+
+/* Sembunyikan kursor bawaan hanya saat kursor kustom aktif di desktop */
+body.has-custom-cursor,
+body.has-custom-cursor a,
+body.has-custom-cursor button,
+body.has-custom-cursor input,
+body.has-custom-cursor .member-card,
+body.has-custom-cursor .project-visual-card,
+body.has-custom-cursor .file-item {
+cursor: none;
+}
+
+/* ==========================================================================
+
+KURSOR KUSTOM (DESKTOP / POINTER: FINE)
+========================================================================== */
+.custom-cursor-dot,
+.custom-cursor-ring {
+position: fixed;
+top: 0;
+left: 0;
+pointer-events: none;
+border-radius: 50%;
+opacity: 0;
+transform: translate(-50%, -50%);
+transition:
+opacity 0.25s ease,
+width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+background-color 0.22s ease,
+border-color 0.22s ease,
+transform 0.15s ease;
+z-index: 9999;
+}
+
+.custom-cursor-dot {
+width: 7px;
+height: 7px;
+background: #375df5;
+}
+
+.custom-cursor-ring {
+width: 34px;
+height: 34px;
+border: 1.5px solid #17221d;
+background: transparent;
+z-index: 9998;
+}
+
+.custom-cursor-dot.is-visible,
+.custom-cursor-ring.is-visible {
+opacity: 1;
+}
+
+/* Efek saat kursor berada di atas elemen interaktif */
+.custom-cursor-dot.is-hovering {
+width: 9px;
+height: 9px;
+background: #17221d;
+}
+
+.custom-cursor-ring.is-hovering {
+width: 52px;
+height: 52px;
+background: rgba(197, 239, 105, 0.38);
+border-color: #17221d;
+}
+
+/* Efek saat mouse ditekan */
+.custom-cursor-ring.is-clicking {
+transform: translate(-50%, -50%) scale(0.76);
+background: rgba(250, 112, 86, 0.25);
+border-color: #fa7056;
+}
+
+/* ==========================================================================
+2. EFEK KLIK (RIPPLE & PERCIKAN PARTIKEL)
+========================================================================== */
+.click-ripple {
+position: fixed;
+width: 14px;
+height: 14px;
+border: 2px solid #375df5;
+border-radius: 50%;
+pointer-events: none;
+transform: translate(-50%, -50%) scale(0.4);
+animation: clickRippleAnim 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+z-index: 9997;
+}
+
+@keyframes clickRippleAnim {
+from {
+opacity: 0.9;
+transform: translate(-50%, -50%) scale(0.4);
+}
+to {
+opacity: 0;
+transform: translate(-50%, -50%) scale(4.2);
+}
+}
+
+.click-spark {
+position: fixed;
+width: 6px;
+height: 6px;
+border-radius: 50%;
+pointer-events: none;
+transform: translate(-50%, -50%);
+animation: clickSparkAnim 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+z-index: 9997;
+}
+
+@keyframes clickSparkAnim {
+0% {
+opacity: 1;
+transform: translate(-50%, -50%) scale(1);
+}
+100% {
+opacity: 0;
+transform: translate(
+calc(-50% + var(--tx, 0px)),
+calc(-50% + var(--ty, 0px))
+)
+scale(0.35);
+}
+}
+
+/* ==========================================================================
+3. ANIMASI AMBIENT & EFEK TEKAN TOMBOL
+========================================================================== */
+.status-dot {
+animation: statusPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+0%,
+100% {
+box-shadow: 0 0 0 4px #67b32e26;
+}
+50% {
+box-shadow: 0 0 0 8px #67b32e10;
+}
+}
+
+.poster-symbol {
+display: inline-block;
+animation: slowSpin 12s linear infinite;
+}
+
+@keyframes slowSpin {
+from {
+transform: rotate(0deg);
+}
+to {
+transform: rotate(360deg);
+}
+}
+
+/* Efek tekan taktil pada tombol */
+.btn-primary:active,
+.view-code-btn:active,
+.view-detail-btn:active,
+.copy-code-btn:active,
+.tab-btn:active {
+transform: scale(0.96);
+}
+
+/* ==========================================================================
+4. SCROLL PROGRESS BAR
+========================================================================== */
+.scroll-progress-bar {
+position: fixed;
+top: 0;
+left: 0;
+z-index: 9995;
+width: 0%;
+height: 3.5px;
+background: linear-gradient(90deg, #c5ef69 0%, #375df5 60%, #fa7056 100%);
+pointer-events: none;
+transition: width 0.08s linear;
+}
+
+/* ==========================================================================
+5. SCROLL REVEAL (MUNCUL HALUS SAAT DIGULIR)
+========================================================================== */
+.reveal-item {
+opacity: 0;
+transform: translateY(28px);
+transition:
+opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+will-change: opacity, transform;
+}
+
+.reveal-item.is-revealed {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* ==========================================================================
+6. ANIMASI GARIS HIGHLIGHT (STABILO LIME)
+========================================================================== */
+.highlight-text:after {
+transform-origin: left center;
+animation: drawHighlight 0.85s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes drawHighlight {
+from {
+transform: rotate(-1deg) scaleX(0);
+}
+to {
+transform: rotate(-1deg) scaleX(1);
+}
+}
+
+/* ==========================================================================
+7. EFEK MAGNETIC & TILT 3D
+========================================================================== */
+.btn-primary,
+.nav-contact,
+.text-link {
+will-change: transform;
+}
+
+.member-card,
+.project-visual-card {
+will-change: transform;
+transform-style: preserve-3d;
+}
+
+/* ==========================================================================
+8. AKSESIBILITAS (REDUCED MOTION)
+========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+.custom-cursor-ring,
+.custom-cursor-dot,
+.click-ripple,
+.click-spark,
+.scroll-progress-bar {
+display: none !important;
+}
+.status-dot,
+.poster-symbol,
+.highlight-text:after {
+animation: none !important;
+}
+.reveal-item {
+opacity: 1 !important;
+transform: none !important;
+}
+}
+
+/* ... existing code ... */
+.member-card,
+.project-visual-card,
+.python-card {
+will-change: transform;
+transform-style: preserve-3d;
+}
+
+/* ==========================================================================
+8. AKSESIBILITAS (REDUCED MOTION)
+========================================================================== /
+/ ... existing code ... */
