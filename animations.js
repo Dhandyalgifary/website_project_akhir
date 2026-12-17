@@ -5,8 +5,9 @@
  * 2. Efek gelombang (ripple) & percikan partikel (spark) saat klik
  * 3. Scroll Progress Bar di bagian atas layar
  * 4. Scroll Reveal pada judul, kartu python, kartu proyek, dan kontak
- * 5. Efek Magnetic pada tombol utama (Desktop only)
+ * 5. Efek Magnetic pada tombol utama, tombol tema & tombol proyek (Desktop only)
  * 6. Efek Tilt 3D ringan pada kartu python, kartu anggota & kartu proyek (Desktop only)
+ * 7. Animasi putar singkat saat tombol toggle tema diklik
  *
  * Tidak mengubah logika apa pun dari script.js asli.
  */
@@ -212,29 +213,57 @@ document.addEventListener("DOMContentLoaded", () => {
     // 5. EFEK MAGNETIC PADA TOMBOL UTAMA (DESKTOP ONLY)
     // =========================================================================
     if (isFinePointer) {
-      const magneticButtons = document.querySelectorAll(
-        ".btn-primary, .nav-contact, .text-link"
-      );
+      const magneticSelector =
+        ".btn-primary, .nav-contact, .text-link, .theme-toggle-btn, #hero-project-link";
 
-      magneticButtons.forEach((btn) => {
-        // Menggerakkan tombol sedikit ke arah posisi kursor di dalam batasnya
-        btn.addEventListener("mousemove", (e) => {
-          const rect = btn.getBoundingClientRect();
+      // Menggunakan event delegation agar tombol dinamis (theme & proyek) ikut terkena efek
+      let activeMagneticEl = null;
+
+      document.addEventListener("mousemove", (e) => {
+        const target = e.target.closest(magneticSelector);
+
+        if (activeMagneticEl && activeMagneticEl !== target) {
+          activeMagneticEl.style.transition =
+            "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)";
+          activeMagneticEl.style.transform = "";
+          activeMagneticEl = null;
+        }
+
+        if (target) {
+          activeMagneticEl = target;
+          const rect = target.getBoundingClientRect();
           const relX = e.clientX - (rect.left + rect.width / 2);
           const relY = e.clientY - (rect.top + rect.height / 2);
 
-          btn.style.transition = "transform 0.15s ease-out";
-          btn.style.transform = `translate(${relX * 0.22}px, ${relY * 0.22}px)`;
-        });
+          // Tarikan lebih terasa untuk tombol tema (kecil) dan link proyek
+          const strength = target.matches(".theme-toggle-btn, #hero-project-link")
+            ? 0.38
+            : 0.22;
 
-        // Mengembalikan tombol ke posisi semula saat kursor keluar
-        btn.addEventListener("mouseleave", () => {
-          btn.style.transition =
+          target.style.setProperty("transition", "transform 0.12s ease-out", "important");
+          target.style.transform = `translate(${relX * strength}px, ${relY * strength}px)`;
+        }
+      });
+
+      document.addEventListener("mouseleave", () => {
+        if (activeMagneticEl) {
+          activeMagneticEl.style.transition =
             "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)";
-          btn.style.transform = "";
-        });
+          activeMagneticEl.style.transform = "";
+          activeMagneticEl = null;
+        }
       });
     }
+
+    // Animasi putar singkat saat tombol toggle tema diklik
+    document.addEventListener("click", (e) => {
+      const themeBtn = e.target.closest(".theme-toggle-btn");
+      if (themeBtn) {
+        themeBtn.classList.remove("is-spinning");
+        void themeBtn.offsetWidth; // trigger reflow agar animasi bisa diulang
+        themeBtn.classList.add("is-spinning");
+      }
+    });
 
     // =========================================================================
     // 6. EFEK TILT 3D RINGAN PADA KARTU PYTHON, ANGGOTA & PROYEK (DESKTOP ONLY)
