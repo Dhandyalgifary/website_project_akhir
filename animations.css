@@ -14,7 +14,9 @@ Scroll Reveal (Muncul Halus saat Digulir)
 
 Animasi Garis Highlight (Stabilo Lime)
 
-Efek Magnetic & Tilt 3D
+Efek Magnetic, Tilt 3D, Tombol Tema & Tombol Lihat Proyek
+
+Aksesibilitas (Reduced Motion)
 ========================================================================== */
 
 /* Sembunyikan kursor bawaan hanya saat kursor kustom aktif di desktop */
@@ -179,8 +181,37 @@ transform: rotate(360deg);
 .view-code-btn:active,
 .view-detail-btn:active,
 .copy-code-btn:active,
-.tab-btn:active {
-transform: scale(0.96);
+.tab-btn:active,
+.theme-toggle-btn:active,
+#hero-project-link:active {
+transform: scale(0.94);
+}
+
+/* Animasi putar & pop saat tombol toggle tema diklik */
+.theme-toggle-btn.is-spinning {
+animation: themeSpinPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes themeSpinPop {
+0% {
+transform: rotate(0deg) scale(1);
+}
+50% {
+transform: rotate(180deg) scale(0.84);
+}
+100% {
+transform: rotate(360deg) scale(1);
+}
+}
+
+/* Animasi panah turun halus saat hover tombol Lihat proyek */
+#hero-project-link span {
+display: inline-block;
+transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#hero-project-link:hover span {
+transform: translateY(3px);
 }
 
 /* ==========================================================================
@@ -237,12 +268,15 @@ transform: rotate(-1deg) scaleX(1);
 ========================================================================== */
 .btn-primary,
 .nav-contact,
-.text-link {
+.text-link,
+.theme-toggle-btn,
+#hero-project-link {
 will-change: transform;
 }
 
 .member-card,
-.project-visual-card {
+.project-visual-card,
+.python-card {
 will-change: transform;
 transform-style: preserve-3d;
 }
@@ -260,7 +294,8 @@ display: none !important;
 }
 .status-dot,
 .poster-symbol,
-.highlight-text:after {
+.highlight-text:after,
+.theme-toggle-btn.is-spinning {
 animation: none !important;
 }
 .reveal-item {
@@ -268,16 +303,3 @@ opacity: 1 !important;
 transform: none !important;
 }
 }
-
-/* ... existing code ... */
-.member-card,
-.project-visual-card,
-.python-card {
-will-change: transform;
-transform-style: preserve-3d;
-}
-
-/* ==========================================================================
-8. AKSESIBILITAS (REDUCED MOTION)
-========================================================================== /
-/ ... existing code ... */
