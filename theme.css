@@ -244,8 +244,9 @@ border-left-color: var(--lime);
 
 /* Contact Section */
 :root[data-theme="dark"] .contact-section {
-background: #090d0b;
-border-top: 1px solid var(--line);
+  background: #090d0b;
+  color: var(--ink);
+  border-top: 1px solid var(--line);
 }
 
 /* Modal Multi-File */
